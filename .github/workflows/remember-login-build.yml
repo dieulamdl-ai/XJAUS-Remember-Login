@@ -14,9 +14,9 @@ jobs:
       - name: Build using upstream container pipeline
         run: node scripts/packaging.cjs
       - name: Name custom artifact
-        run: mv release/linux/XJAUS-1.2.4-x86_64.AppImage release/linux/XJAUS-1.2.4-remember-login-x86_64.AppImage
+        run: mv release/linux/XJAUS-1.2.4-x86_64.AppImage release/linux/XJAUS-1.2.4-gaming-mode-login-v2-x86_64.AppImage
       - uses: actions/upload-artifact@v4
         with:
-          name: XJAUS-1.2.4-remember-login-linux-x64
-          path: release/linux/XJAUS-1.2.4-remember-login-x86_64.AppImage
+          name: XJAUS-1.2.4-gaming-mode-login-v2-linux-x64
+          path: release/linux/XJAUS-1.2.4-gaming-mode-login-v2-x86_64.AppImage
           if-no-files-found: error

@@ -150,6 +150,36 @@ impl LogoutBarrier {
         }
         Err("temporary barrier names exhausted".into())
     }
+    // Private local token storage for the Linux Gaming Mode sidecar.
+    #[cfg(target_os = "linux")]
+    #[allow(dead_code)]
+    pub fn write_refresh_token(&self, data: &[u8]) -> Result<(), String> {
+        if data.is_empty() || data.len() > 65536 { return Err("Invalid refresh token size".into()); }
+        self.atomic_write("refresh-token", data)
+    }
+    #[cfg(target_os = "linux")]
+    #[allow(dead_code)]
+    pub fn read_refresh_token(&self) -> Result<Option<Vec<u8>>, String> {
+        let file = match OpenOptions::new().read(true).custom_flags(NOFOLLOW | NONBLOCK).open(self.root.join("refresh-token")) {
+            Ok(file) => file,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+            Err(e) => return Err(format!("open refresh token: {e}")),
+        };
+        Self::check_file(&file)?;
+        let mut data = Vec::new();
+        file.take(65537).read_to_end(&mut data).map_err(|e| format!("read refresh token: {e}"))?;
+        if data.is_empty() || data.len() > 65536 { return Err("Invalid refresh token size".into()); }
+        Ok(Some(data))
+    }
+    #[cfg(target_os = "linux")]
+    #[allow(dead_code)]
+    pub fn remove_refresh_token(&self) -> Result<(), String> {
+        match fs::remove_file(self.root.join("refresh-token")) {
+            Ok(()) => self.sync_dir(),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+            Err(e) => Err(format!("remove refresh token: {e}")),
+        }
+    }
     pub fn blocked(&self) -> Result<bool, String> {
         match fs::symlink_metadata(self.root.join("logout.marker")) {
             Ok(_) => return Ok(true),
@@ -231,6 +261,30 @@ impl LogoutBarrier {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn gaming_mode_token_roundtrip() {
+        let root = std::env::temp_dir().join(format!("xjaus-remember-test-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        {
+            let guard = LogoutBarrier::acquire(&root).unwrap();
+            guard.block().unwrap();
+            guard.advance().unwrap();
+            guard.write_refresh_token(b"dummy-test-token").unwrap();
+            guard.unblock().unwrap();
+        }
+        {
+            let guard = LogoutBarrier::acquire(&root).unwrap();
+            assert!(!guard.blocked().unwrap());
+            assert_eq!(guard.read_refresh_token().unwrap().unwrap(), b"dummy-test-token".to_vec());
+            assert_eq!(fs::metadata(root.join("refresh-token")).unwrap().mode() & 0o777, 0o600);
+            guard.block().unwrap();
+            guard.remove_refresh_token().unwrap();
+            assert!(guard.blocked().unwrap());
+            assert!(guard.read_refresh_token().unwrap().is_none());
+        }
+        fs::remove_dir_all(root).unwrap();
+    }
     #[test]
     fn temporary_symlinks_cannot_truncate_victim() {
         use std::os::unix::fs::symlink;

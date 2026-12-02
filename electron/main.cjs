@@ -111,7 +111,7 @@ function startBackend() {
     for (let index; (index = stderrBuffer.indexOf('\n')) !== -1;) {
       const line = stderrBuffer.slice(0, index).trim();
       stderrBuffer = stderrBuffer.slice(index + 1);
-      if (/^\[XJAUS_AUTH\] (?:device_code_request_started|device_code_response_received status=\d{3} duration_ms=\d{1,8}|device_code_response_invalid category=(?:json|schema|url)|device_code_request_failed category=(?:timeout|network|http|oauth)|device_code_poll (?:pending|slow_down|expired|denied|authorized)(?: interval_seconds=\d{1,6})?)$/.test(line)) console.info(line);
+      if (/^\[XJAUS_AUTH\] (?:remember_(?:saved|save_failed|found|missing|read_failed|refresh_ok|refresh_failed)|device_code_request_started|device_code_response_received status=\d{3} duration_ms=\d{1,8}|device_code_response_invalid category=(?:json|schema|url)|device_code_request_failed category=(?:timeout|network|http|oauth)|device_code_poll (?:pending|slow_down|expired|denied|authorized)(?: interval_seconds=\d{1,6})?)$/.test(line)) console.info(line);
     }
   });
 }

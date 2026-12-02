@@ -38,8 +38,9 @@ mod remember_login;
 
 fn remember_updated(bundle: &TokenBundle) {
     #[cfg(all(target_os = "linux", not(test)))]
-    if remember_login::save(bundle).is_err() {
-        eprintln!("XJAUS: could not save remembered login; sign-in may be needed next time");
+    match remember_login::save(bundle) {
+        Ok(()) => eprintln!("[XJAUS_AUTH] remember_saved"),
+        Err(_) => eprintln!("[XJAUS_AUTH] remember_save_failed"),
     }
     #[cfg(any(not(target_os = "linux"), test))]
     let _ = bundle;
@@ -383,7 +384,7 @@ impl Backend {
         json!({"authenticated": primary.tokens.is_some(),
             "account": if primary.tokens.is_some() { "Xbox account" } else { "" },
             "catalogAccountScope": primary.tokens.as_ref().and_then(|t| account_scope::catalog_account_scope(&t.web_token)),
-            "storage": if cfg!(all(target_os = "linux", not(test))) { "Secret Service (remembered sign-in)" } else { "memory (session only)" }})
+            "storage": if cfg!(all(target_os = "linux", not(test))) { "Private local file (remembered sign-in)" } else { "memory (session only)" }})
     }
     async fn scoped_dispatch(
         &mut self,
@@ -625,12 +626,15 @@ impl Backend {
                 if std::mem::take(&mut self.restore_pending) && self.tokens().is_err() {
                     let gate = self.auth_gate.clone();
                     let mut changes = gate.subscribe();
-                    if let Ok(Some(saved)) = remember_login::load() {
+                    let saved_result = remember_login::load();
+                    eprintln!("[XJAUS_AUTH] {}", match &saved_result { Ok(Some(_)) => "remember_found", Ok(None) => "remember_missing", Err(_) => "remember_read_failed" });
+                    if let Ok(Some(saved)) = saved_result {
                         let result = tokio::select! {
                             biased;
                             _ = gate.invalidated(&mut changes, operation_epoch) => return Err(auth_gate::INVALIDATED.into()),
                             result = tokio::time::timeout(Duration::from_secs(60), auth::refresh_bundle(&self.client, &saved)) => result,
                         };
+                        if result.as_ref().is_ok_and(|r| r.is_ok()) { eprintln!("[XJAUS_AUTH] remember_refresh_ok"); } else { eprintln!("[XJAUS_AUTH] remember_refresh_failed"); }
                         if let Ok(Ok(updated)) = result {
                             gate.commit(operation_epoch, || {
                                 remember_updated(&updated);
