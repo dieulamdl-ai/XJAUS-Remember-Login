@@ -1,0 +1,22 @@
+name: Build unofficial Linux AppImage
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build using upstream container pipeline
+        run: node scripts/packaging.cjs
+      - name: Name custom artifact
+        run: mv release/linux/XJAUS-1.2.4-x86_64.AppImage release/linux/XJAUS-1.2.4-remember-login-x86_64.AppImage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XJAUS-1.2.4-remember-login-linux-x64
+          path: release/linux/XJAUS-1.2.4-remember-login-x86_64.AppImage
+          if-no-files-found: error

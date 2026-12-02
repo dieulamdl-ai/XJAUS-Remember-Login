@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: rejects UTF-8 request above backend byte limit
+ok 1 - rejects UTF-8 request above backend byte limit
+  ---
+  duration_ms: 7.254104
+  type: 'test'
+  ...
+# Subtest: backpressure rejects ordinary requests and reserves logout until drain
+ok 2 - backpressure rejects ordinary requests and reserves logout until drain
+  ---
+  duration_ms: 1.534835
+  type: 'test'
+  ...
+# Subtest: pending count is bounded and logout has a reserved slot
+ok 3 - pending count is bounded and logout has a reserved slot
+  ---
+  duration_ms: 2.718453
+  type: 'test'
+  ...
+# Subtest: pending byte budget is released on completion
+ok 4 - pending byte budget is released on completion
+  ---
+  duration_ms: 22.132949
+  type: 'test'
+  ...
+# Subtest: logout waiting for drain times out and is never written later
+ok 5 - logout waiting for drain times out and is never written later
+  ---
+  duration_ms: 1.507664
+  type: 'test'
+  ...
+# Subtest: logout timeout after write reports unknown backend outcome
+ok 6 - logout timeout after write reports unknown backend outcome
+  ---
+  duration_ms: 0.861875
+  type: 'test'
+  ...
+# Subtest: write callback failure releases admission capacity
+ok 7 - write callback failure releases admission capacity
+  ---
+  duration_ms: 0.701955
+  type: 'test'
+  ...
+# Subtest: quit drains reserved logout before EOF and refuses new IPC
+ok 8 - quit drains reserved logout before EOF and refuses new IPC
+  ---
+  duration_ms: 1.291069
+  type: 'test'
+  ...
+# Subtest: quit deadline forces termination and reports unknown outcome once
+ok 9 - quit deadline forces termination and reports unknown outcome once
+  ---
+  duration_ms: 0.935615
+  type: 'test'
+  ...
+# Subtest: clean exit without a shutdown result is not evidence of cleanup
+ok 10 - clean exit without a shutdown result is not evidence of cleanup
+  ---
+  duration_ms: 0.931409
+  type: 'test'
+  ...
+# Subtest: clean close plus drained cannot hide stdin error during quit
+ok 11 - clean close plus drained cannot hide stdin error during quit
+  ---
+  duration_ms: 1.806202
+  type: 'test'
+  ...
+# Subtest: clean close plus drained cannot hide child error
+ok 12 - clean close plus drained cannot hide child error
+  ---
+  duration_ms: 0.762785
+  type: 'test'
+  ...
+# Subtest: clean close plus drained cannot hide write callback failure
+ok 13 - clean close plus drained cannot hide write callback failure
+  ---
+  duration_ms: 0.740041
+  type: 'test'
+  ...
+# Subtest: clean close plus drained cannot hide synchronous write failure
+ok 14 - clean close plus drained cannot hide synchronous write failure
+  ---
+  duration_ms: 0.655885
+  type: 'test'
+  ...
+# Subtest: clean close plus drained cannot hide request timeout
+ok 15 - clean close plus drained cannot hide request timeout
+  ---
+  duration_ms: 0.767452
+  type: 'test'
+  ...
+# Subtest: logout that expires without being written prevents drained
+ok 16 - logout that expires without being written prevents drained
+  ---
+  duration_ms: 0.889045
+  type: 'test'
+  ...
+# Subtest: synchronous EOF delivery failure prevents drained without throwing from quit
+ok 17 - synchronous EOF delivery failure prevents drained without throwing from quit
+  ---
+  duration_ms: 0.734463
+  type: 'test'
+  ...
+# Subtest: an exact cancellation bypasses the ordinary pending count and byte budgets
+ok 18 - an exact cancellation bypasses the ordinary pending count and byte budgets
+  ---
+  duration_ms: 19.978263
+  type: 'test'
+  ...
+# Subtest: bounded cancellation queue retains exact handles across repeated drain and quit
+ok 19 - bounded cancellation queue retains exact handles across repeated drain and quit
+  ---
+  duration_ms: 1.479692
+  type: 'test'
+  ...
+# Subtest: auth_status has a bounded wait and releases its ordinary capacity
+ok 20 - auth_status has a bounded wait and releases its ordinary capacity
+  ---
+  duration_ms: 1.041073
+  type: 'test'
+  ...
+# Subtest: system locale mapping preserves the configured regional preference and precedence
+ok 21 - system locale mapping preserves the configured regional preference and precedence
+  ---
+  duration_ms: 3.032374
+  type: 'test'
+  ...
+# Subtest: IPC rejects subframes, remote pages and arbitrary commands
+ok 22 - IPC rejects subframes, remote pages and arbitrary commands
+  ---
+  duration_ms: 0.343866
+  type: 'test'
+  ...
+# Subtest: external link admits only exact donation/repository URLs in addition to device sign-in
+ok 23 - external link admits only exact donation/repository URLs in addition to device sign-in
+  ---
+  duration_ms: 0.697828
+  type: 'test'
+  ...
+# Subtest: support preload dispatch reaches only authorized external shell, never app navigation
+ok 24 - support preload dispatch reaches only authorized external shell, never app navigation
+  ---
+  duration_ms: 6.469405
+  type: 'test'
+  ...
+# Subtest: external URLs reject embedded userinfo and nonstandard ports
+ok 25 - external URLs reject embedded userinfo and nonstandard ports
+  ---
+  duration_ms: 0.407552
+  type: 'test'
+  ...
+# Subtest: external link is restricted to device sign-in
+ok 26 - external link is restricted to device sign-in
+  ---
+  duration_ms: 0.119749
+  type: 'test'
+  ...
+# Subtest: verification and clipboard bridges validate at preload and Electron main
+ok 27 - verification and clipboard bridges validate at preload and Electron main
+  ---
+  duration_ms: 3.644534
+  type: 'test'
+  ...
+# Subtest: autoplay switch is applied before ready without overriding feature switches
+ok 28 - autoplay switch is applied before ready without overriding feature switches
+  ---
+  duration_ms: 2.408007
+  type: 'test'
+  ...
+# Subtest: only an authorized start_stream focuses the player window and renderer
+ok 29 - only an authorized start_stream focuses the player window and renderer
+  ---
+  duration_ms: 1.630528
+  type: 'test'
+  ...
+# Subtest: profile IPC traverses both whitelists and CSP allows gamerpic host
+ok 30 - profile IPC traverses both whitelists and CSP allows gamerpic host
+  ---
+  duration_ms: 1.361374
+  type: 'test'
+  ...
+# Subtest: fullscreen captures once and restores bounds, maximization and menu after asynchronous exit
+ok 31 - fullscreen captures once and restores bounds, maximization and menu after asynchronous exit
+  ---
+  duration_ms: 0.36637
+  type: 'test'
+  ...
+# Subtest: manual exit during playback still restores original fullscreen on session end
+ok 32 - manual exit during playback still restores original fullscreen on session end
+  ---
+  duration_ms: 0.17268
+  type: 'test'
+  ...
+# Subtest: manual F11 toggle restores its own baseline and clears it for the next cycle
+ok 33 - manual F11 toggle restores its own baseline and clears it for the next cycle
+  ---
+  duration_ms: 0.214522
+  type: 'test'
+  ...
+# Subtest: manual dashboard fullscreen survives a stream session that never owned fullscreen
+ok 34 - manual dashboard fullscreen survives a stream session that never owned fullscreen
+  ---
+  duration_ms: 0.134162
+  type: 'test'
+  ...
+# Subtest: leaving an automatic session fullscreen manually cannot poison the next dashboard F11 cycle
+ok 35 - leaving an automatic session fullscreen manually cannot poison the next dashboard F11 cycle
+  ---
+  duration_ms: 0.136355
+  type: 'test'
+  ...
+# Subtest: session restore returns only an automatic fullscreen session to its normal window
+ok 36 - session restore returns only an automatic fullscreen session to its normal window
+  ---
+  duration_ms: 0.130526
+  type: 'test'
+  ...
+# Subtest: Linux uses the native movable title bar on login and dashboard
+ok 37 - Linux uses the native movable title bar on login and dashboard
+  ---
+  duration_ms: 1.857199
+  type: 'test'
+  ...
+# Subtest: Windows and macOS retain their existing native overlay controls
+ok 38 - Windows and macOS retain their existing native overlay controls
+  ---
+  duration_ms: 2.632133
+  type: 'test'
+  ...
+# Subtest: settings IPC traverses both allowlists, rejecting arbitrary filesystem operations
+ok 39 - settings IPC traverses both allowlists, rejecting arbitrary filesystem operations
+  ---
+  duration_ms: 0.989005
+  type: 'test'
+  ...
+# Subtest: fullscreen IPC rejects foreign senders, subframes, remote documents and invalid actions
+ok 40 - fullscreen IPC rejects foreign senders, subframes, remote documents and invalid actions
+  ---
+  duration_ms: 1.202346
+  type: 'test'
+  ...
+# Subtest: preload exposes only validated fullscreen actions and no generic IPC transport
+ok 41 - preload exposes only validated fullscreen actions and no generic IPC transport
+  ---
+  duration_ms: 0.677217
+  type: 'test'
+  ...
+# Subtest: authorized quit command is in both allowlists but arbitrary commands remain denied
+ok 42 - authorized quit command is in both allowlists but arbitrary commands remain denied
+  ---
+  duration_ms: 0.596416
+  type: 'test'
+  ...
+# Subtest: Linux decoder features merge existing values exactly once without deleting others
+ok 43 - Linux decoder features merge existing values exactly once without deleting others
+  ---
+  duration_ms: 0.141793
+  type: 'test'
+  ...
+# Subtest: ephemeral sessions reject saved-session IPC commands in both allowlists
+ok 44 - ephemeral sessions reject saved-session IPC commands in both allowlists
+  ---
+  duration_ms: 0.991099
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 128.743384
